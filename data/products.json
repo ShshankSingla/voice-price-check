@@ -1,0 +1,257 @@
+[
+ {
+  "id": 1,
+  "name": "Aashirvaad Atta 5kg",
+  "mrp": 280,
+  "store_price": 255,
+  "aisle": "Aisle 2, Shelf A",
+  "stock": 42,
+  "aliases": [
+   "aashirvaad",
+   "ashirvad",
+   "atta",
+   "aata",
+   "flour",
+   "आटा",
+   "आशीर्वाद",
+   "ਆਟਾ",
+   "আটা",
+   "கோதுமை மாவு",
+   "ஆட்டா",
+   "గోధుమ పిండి",
+   "ఆటా",
+   "पीठ",
+   "લોટ",
+   "આટો",
+   "ಗೋಧಿ ಹಿಟ್ಟು",
+   "ಆಟಾ",
+   "ഗോതമ്പ് പൊടി",
+   "ആട്ട"
+  ]
+ },
+ {
+  "id": 2,
+  "name": "Amul Butter 500g",
+  "mrp": 285,
+  "store_price": 270,
+  "aisle": "Aisle 5, Shelf C",
+  "stock": 18,
+  "aliases": [
+   "amul butter",
+   "butter",
+   "makhan",
+   "मक्खन",
+   "बटर",
+   "अमूल बटर",
+   "ਮੱਖਣ",
+   "ਬਟਰ"
+  ]
+ },
+ {
+  "id": 3,
+  "name": "Maggi Noodles 4-pack",
+  "mrp": 56,
+  "store_price": 52,
+  "aisle": "Aisle 3, Shelf B",
+  "stock": 120,
+  "aliases": [
+   "maggi",
+   "noodles",
+   "मैगी",
+   "नूडल्स",
+   "ਮੈਗੀ",
+   "ম্যাগি",
+   "மேகி",
+   "మ్యాగీ",
+   "मॅगी",
+   "મેગી",
+   "ಮ್ಯಾಗಿ",
+   "മാഗി"
+  ]
+ },
+ {
+  "id": 4,
+  "name": "Parle-G Biscuits 800g",
+  "mrp": 100,
+  "store_price": 90,
+  "aisle": "Aisle 3, Shelf D",
+  "stock": 75,
+  "aliases": [
+   "parle-g",
+   "parle g",
+   "parle",
+   "biscuit",
+   "biscuits",
+   "पारले",
+   "बिस्कुट",
+   "ਪਾਰਲੇ",
+   "ਬਿਸਕੁਟ"
+  ]
+ },
+ {
+  "id": 5,
+  "name": "Tata Salt 1kg",
+  "mrp": 28,
+  "store_price": 26,
+  "aisle": "Aisle 2, Shelf C",
+  "stock": 200,
+  "aliases": [
+   "tata salt",
+   "salt",
+   "namak",
+   "नमक",
+   "टाटा नमक",
+   "ਨਮਕ",
+   "নুন",
+   "লবণ",
+   "உப்பு",
+   "ఉప్పు",
+   "मीठ",
+   "મીઠું",
+   "ಉಪ್ಪು",
+   "ഉപ്പ്"
+  ]
+ },
+ {
+  "id": 6,
+  "name": "Surf Excel 1kg",
+  "mrp": 240,
+  "store_price": 215,
+  "aisle": "Aisle 8, Shelf A",
+  "stock": 30,
+  "aliases": [
+   "surf excel",
+   "surf",
+   "detergent",
+   "सर्फ",
+   "सर्फ एक्सेल",
+   "ਸਰਫ"
+  ]
+ },
+ {
+  "id": 7,
+  "name": "Amul Gold Milk 1L",
+  "mrp": 72,
+  "store_price": 70,
+  "aisle": "Dairy, Fridge 1",
+  "stock": 60,
+  "aliases": [
+   "amul gold",
+   "milk",
+   "doodh",
+   "दूध",
+   "ਦੁੱਧ",
+   "দুধ",
+   "பால்",
+   "పాలు",
+   "દૂધ",
+   "ಹಾಲು",
+   "പാൽ"
+  ]
+ },
+ {
+  "id": 8,
+  "name": "India Gate Basmati Rice 5kg",
+  "mrp": 800,
+  "store_price": 640,
+  "aisle": "Aisle 1, Shelf B",
+  "stock": 25,
+  "aliases": [
+   "india gate",
+   "basmati",
+   "rice",
+   "chawal",
+   "चावल",
+   "बासमती",
+   "ਚਾਵਲ",
+   "চাল",
+   "அரிசி",
+   "బియ్యం",
+   "तांदूळ",
+   "ચોખા",
+   "ಅಕ್ಕಿ",
+   "അരി"
+  ]
+ },
+ {
+  "id": 9,
+  "name": "Sugar 1kg",
+  "mrp": 55,
+  "store_price": 50,
+  "aisle": "Aisle 2, Shelf D",
+  "stock": 90,
+  "aliases": [
+   "sugar",
+   "cheeni",
+   "chini",
+   "चीनी",
+   "शक्कर",
+   "ਖੰਡ",
+   "ਚੀਨੀ",
+   "চিনি",
+   "சர்க்கரை",
+   "சீனி",
+   "చక్కెర",
+   "పంచదార",
+   "साखर",
+   "ખાંડ",
+   "ಸಕ್ಕರೆ",
+   "പഞ്ചസാര"
+  ]
+ },
+ {
+  "id": 10,
+  "name": "Fortune Sunflower Oil 1L",
+  "mrp": 165,
+  "store_price": 148,
+  "aisle": "Aisle 1, Shelf A",
+  "stock": 48,
+  "aliases": [
+   "fortune",
+   "sunflower oil",
+   "oil",
+   "tel",
+   "तेल",
+   "ऑयल",
+   "ਤੇਲ",
+   "তেল",
+   "எண்ணெய்",
+   "నూనె",
+   "તેલ",
+   "ಎಣ್ಣೆ",
+   "എണ്ണ"
+  ]
+ },
+ {
+  "id": 11,
+  "name": "Colgate Strong Teeth 200g",
+  "mrp": 120,
+  "store_price": 108,
+  "aisle": "Aisle 9, Shelf B",
+  "stock": 55,
+  "aliases": [
+   "colgate",
+   "toothpaste",
+   "कोलगेट",
+   "टूथपेस्ट",
+   "ਕੋਲਗੇਟ"
+  ]
+ },
+ {
+  "id": 12,
+  "name": "boAt Earphones",
+  "mrp": 1299,
+  "store_price": 799,
+  "aisle": "Digital, Counter 2",
+  "stock": 14,
+  "aliases": [
+   "boat",
+   "earphones",
+   "earphone",
+   "headphones",
+   "इयरफोन",
+   "बोट",
+   "ਈਅਰਫੋਨ"
+  ]
+ }
+]

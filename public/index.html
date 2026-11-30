@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4338ca">
+<title>Voice Price Check · Know the real price</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#14213d;--mut:#5b6478;--line:#dbe1ee;--brand:#4338ca;--brand2:#0d9488;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--sel:#eef2ff}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#162033;--ink:#f1f5f9;--mut:#9aa7bd;--line:#2a3750;--brand:#818cf8;--brand2:#2dd4bf;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--sel:#1e2a4a}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI","Noto Sans",sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+main{max-width:640px;margin:0 auto;padding:0 14px 40px}
+.hero{margin:0 -14px;padding:26px 18px 34px;background:linear-gradient(135deg,#4338ca,#0d9488);color:#fff;text-align:center;border-radius:0 0 28px 28px}
+.brand{font-weight:700;letter-spacing:.3px;opacity:.95}
+#greet{font-size:2.1rem;font-weight:800;margin:14px 0 2px;min-height:2.7rem;transition:opacity .35s}
+.hero h1{font-size:1.35rem;margin:4px 0 8px}.hero p{margin:0 auto 14px;max-width:440px;opacity:.95}
+.trust{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.trust span{background:rgba(255,255,255,.18);padding:4px 11px;border-radius:999px;font-size:.78rem}
+section{margin-top:20px}h2{font-size:1rem;margin:0 0 10px}h2 b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:.8rem;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media(min-width:520px){.grid{grid-template-columns:repeat(3,1fr)}}
+.lang{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer;color:var(--ink);font:inherit}
+.lang.sel{border-color:var(--brand);background:var(--sel)}.lang .n{font-size:1.15rem;font-weight:700;display:block}.lang .e{font-size:.75rem;color:var(--mut)}
+.lang .beta{font-size:.62rem;color:var(--warn);font-weight:700}
+.panel{background:var(--card);border-radius:20px;padding:18px;border:1px solid var(--line);text-align:center}
+#mic{width:128px;height:128px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:2.8rem;cursor:pointer;box-shadow:0 8px 24px rgba(67,56,202,.35)}
+#mic.on{background:var(--bad);animation:p 1s infinite}@keyframes p{50%{transform:scale(1.07)}}
+#mic:disabled{opacity:.4;cursor:not-allowed}
+#tap{font-weight:700;font-size:1.1rem;margin:10px 0 2px}#status{color:var(--mut);min-height:1.3em;font-size:.88rem}
+.try{margin-top:14px;text-align:left;background:var(--sel);border-radius:14px;padding:12px}
+.try small{color:var(--mut)}.ex{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px dashed var(--line)}
+.ex:first-of-type{border-top:0}.ex q{font-size:1rem;font-weight:600;quotes:"“" "”"}.ex button{flex:none;border:0;background:var(--brand);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.82rem;cursor:pointer}
+.row{display:flex;gap:8px;margin-top:12px}.row input{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.row button{border:0;border-radius:10px;background:var(--brand);color:#fff;padding:0 16px;font:inherit}
+.steps{display:grid;gap:8px}@media(min-width:520px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}.step i{font-style:normal;font-size:1.6rem;display:block}.step span{font-size:.85rem;color:var(--mut)}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-top:14px;border-left:8px solid var(--mut);animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.card.verified{border-color:var(--ok)}.card.outdated,.card.mismatch{border-color:var(--bad)}.card.info{border-color:var(--brand)}.card.notfound{border-color:var(--warn)}
+.badge{font-weight:800;font-size:1.05rem;margin-bottom:6px}.verified .badge{color:var(--ok)}.outdated .badge,.mismatch .badge{color:var(--bad)}.notfound .badge{color:var(--warn)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0}dt{color:var(--mut)}dd{margin:0;font-weight:600}
+.msg{margin-top:6px}.card small{color:var(--mut);display:block;margin-top:8px}
+footer{margin-top:22px;text-align:center;color:var(--mut);font-size:.78rem}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="brand">🛒 Voice Price Check</div>
+  <div id="greet" aria-live="polite">नमस्ते</div>
+  <h1>Know the real price. Just say it.</h1>
+  <p>Standing at a shelf? Tell us the product and the price or discount on the label. We check it against the store and the maths, then answer in your language.</p>
+  <div class="trust"><span>🗣️ No typing needed</span><span>🌐 10 Indian languages</span><span>🆓 Free, no sign-up</span><span>🔒 Your voice is not stored</span></div>
+</header>
+
+<section>
+  <h2><b>1</b>Choose your language <small style="color:var(--mut);font-weight:400">· अपनी भाषा चुनें</small></h2>
+  <div class="grid" id="langs"></div>
+</section>
+
+<section>
+  <h2><b>2</b>Tap the mic and speak</h2>
+  <div class="panel">
+    <button id="mic" aria-label="Speak">🎙️</button>
+    <div id="tap">Tap and speak</div>
+    <div id="status">Ready</div>
+    <div class="try" id="try"></div>
+    <div class="row"><input id="txt" placeholder="…or type it here"><button id="go">Check</button></div>
+  </div>
+  <div id="out"></div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><i>🗣️</i><b>Say it</b><br><span>“Atta, 255 rupees, 30% off”</span></div>
+    <div class="step"><i>🧮</i><b>We check it</b><br><span>Real discount from MRP, plus the store's registered price</span></div>
+    <div class="step"><i>🔊</i><b>You hear the verdict</b><br><span>Right price, wrong discount, or outdated label</span></div>
+  </div>
+</section>
+<footer><span id="cfg"></span><br>Billing-counter price is final. Sample catalogue for demo.</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const L=[
+ {k:'en',bcp:'en-IN',n:'English',e:'English',g:'Hello',tap:'Tap and speak',ex:['Aashirvaad atta price 255 rupees 30 percent off','Tata salt 26 rupees']},
+ {k:'hi',bcp:'hi-IN',n:'हिन्दी',e:'Hindi',g:'नमस्ते',tap:'दबाएँ और बोलें',ex:['आटा 255 रुपये 30 प्रतिशत छूट','नमक 26 रुपये']},
+ {k:'pa',bcp:'pa-IN',n:'ਪੰਜਾਬੀ',e:'Punjabi',g:'ਸਤ ਸ੍ਰੀ ਅਕਾਲ',tap:'ਦਬਾਓ ਅਤੇ ਬੋਲੋ',ex:['ਆਟਾ 255 ਰੁਪਏ 30 ਪ੍ਰਤੀਸ਼ਤ ਛੋਟ','ਨਮਕ 26 ਰੁਪਏ']},
+ {k:'bn',bcp:'bn-IN',n:'বাংলা',e:'Bengali',g:'নমস্কার',beta:1,tap:'চাপুন এবং বলুন',ex:['আটা 255 টাকা 30 শতাংশ ছাড়','নুন 26 টাকা']},
+ {k:'ta',bcp:'ta-IN',n:'தமிழ்',e:'Tamil',g:'வணக்கம்',beta:1,tap:'தட்டி பேசுங்கள்',ex:['கோதுமை மாவு 255 ரூபாய் 30 சதவீதம் தள்ளுபடி','உப்பு 26 ரூபாய்']},
+ {k:'te',bcp:'te-IN',n:'తెలుగు',e:'Telugu',g:'నమస్కారం',beta:1,tap:'నొక్కి మాట్లాడండి',ex:['గోధుమ పిండి 255 రూపాయలు 30 శాతం తగ్గింపు','ఉప్పు 26 రూపాయలు']},
+ {k:'mr',bcp:'mr-IN',n:'मराठी',e:'Marathi',g:'नमस्कार',beta:1,tap:'दाबा आणि बोला',ex:['पीठ 255 रुपये 30 टक्के सूट','मीठ 26 रुपये']},
+ {k:'gu',bcp:'gu-IN',n:'ગુજરાતી',e:'Gujarati',g:'નમસ્તે',beta:1,tap:'દબાવો અને બોલો',ex:['લોટ 255 રૂપિયા 30 ટકા છૂટ','મીઠું 26 રૂપિયા']},
+ {k:'kn',bcp:'kn-IN',n:'ಕನ್ನಡ',e:'Kannada',g:'ನಮಸ್ಕಾರ',beta:1,tap:'ಒತ್ತಿ ಮಾತನಾಡಿ',ex:['ಗೋಧಿ ಹಿಟ್ಟು 255 ರೂಪಾಯಿ 30 ಪ್ರತಿಶತ ರಿಯಾಯಿತಿ','ಉಪ್ಪು 26 ರೂಪಾಯಿ']},
+ {k:'ml',bcp:'ml-IN',n:'മലയാളം',e:'Malayalam',g:'നമസ്കാരം',beta:1,tap:'അമർത്തി സംസാരിക്കൂ',ex:['ഗോതമ്പ് പൊടി 255 രൂപ 30 ശതമാനം കിഴിവ്','ഉപ്പ് 26 രൂപ']}
+];
+const labels={verified:'✅ Price verified',outdated:'🔴 Outdated shelf price',mismatch:'⚠️ Discount mismatch',info:'ℹ️ Product info',notfound:'❓ Not found'};
+let cur=L[0];try{cur=L.find(x=>x.k===localStorage.getItem('lang'))||L[0]}catch(e){}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+// rotating multilingual greeting
+let gi=0;setInterval(()=>{const g=$('greet');g.style.opacity=0;setTimeout(()=>{gi=(gi+1)%L.length;g.textContent=L[gi].g;g.style.opacity=1},350)},2200);
+
+function drawLangs(){
+  $('langs').innerHTML='';
+  L.forEach(l=>{const b=document.createElement('button');b.className='lang'+(l===cur?' sel':'');b.setAttribute('aria-pressed',l===cur);
+    b.innerHTML=`<span class="n">${l.n}</span><span class="e">${l.e}</span>${l.beta?'<span class="beta">BETA</span>':''}`;
+    b.onclick=()=>{cur=l;try{localStorage.setItem('lang',l.k)}catch(e){};drawLangs();drawTry()};$('langs').appendChild(b)});
+}
+function drawTry(){
+  $('tap').textContent=cur.tap;
+  $('try').innerHTML=`<small>Try saying in ${cur.e}:</small>`+cur.ex.map((t,i)=>`<div class="ex"><q>${t}</q><button data-i="${i}">▶ Try</button></div>`).join('');
+  $('try').querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=cur.ex[b.dataset.i];$('txt').value=t;check(t)});
+}
+function speak(m){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.lang=cur.bcp;speechSynthesis.speak(u)}
+async function check(t){
+  if(!t.trim())return;$('status').textContent='Checking…';
+  try{const r=await fetch('/api/verify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({transcript:t,lang:cur.k})});
+    const d=await r.json();render(d);speak(d.message);$('status').textContent='Ready';$('out').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  catch(e){$('status').textContent='Server not reachable'}
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(d){
+  const rows=d.product?`<dl><dt>Product</dt><dd>${esc(d.product)}</dd><dt>MRP</dt><dd>₹${d.mrp}</dd><dt>Store price</dt><dd>₹${d.store_price}</dd>${d.shelf_price!=null?`<dt>Shelf price</dt><dd>₹${d.shelf_price}</dd>`:''}${d.shelf_discount!=null?`<dt>Shelf claims</dt><dd>${d.shelf_discount}% off</dd>`:''}<dt>Real discount</dt><dd>${d.true_discount}%</dd><dt>Where</dt><dd>${esc(d.aisle)} (${d.stock} in stock)</dd></dl>`:'';
+  $('out').innerHTML=`<div class="card ${d.verdict}"><div class="badge">${labels[d.verdict]}</div>${rows}<div class="msg">${esc(d.message)}</div><small>Heard: “${esc(d.transcript)}” · ${esc(cur.e)} · engine: ${d.engine||'rules'}</small></div>`;
+}
+$('go').onclick=()=>check($('txt').value);
+$('txt').onkeydown=e=>{if(e.key==='Enter')check($('txt').value)};
+let rec=null;
+if(!SR){$('status').textContent='Voice input needs Chrome or Edge. You can still tap an example or type.';$('mic').disabled=true}
+$('mic').onclick=()=>{
+  if(rec){rec.stop();return}
+  rec=new SR();rec.lang=cur.bcp;rec.interimResults=false;rec.maxAlternatives=1;
+  rec.onstart=()=>{$('mic').classList.add('on');$('status').textContent='Listening…'};
+  rec.onresult=e=>{const t=e.results[0][0].transcript;$('txt').value=t;check(t)};
+  rec.onerror=e=>{$('status').textContent=e.error==='not-allowed'?'Microphone permission denied':e.error==='no-speech'?'Did not hear anything, tap and try again':'Voice error: '+e.error};
+  rec.onend=()=>{$('mic').classList.remove('on');rec=null};
+  rec.start();
+};
+drawLangs();drawTry();
+fetch('/api/config').then(r=>r.json()).then(c=>$('cfg').textContent=`${c.products} products · Claude parsing: ${c.llm}`).catch(()=>{});
+</script>
+</body>
+</html>
